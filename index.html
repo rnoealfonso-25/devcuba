@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desarrollo Web y Sistemas para Negocios Cubanos</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #132d52;
+    --navy-light: #1a3a6b;
+    --gold: #F5C542;
+    --gold-dark: #d4a820;
+    --white: #F8F9FC;
+    --text: #1a2535;
+    --muted: #5a6a7e;
+    --border: #e2e8f0;
+    --green: #10b981;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,31,58,0.96);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: #fff; letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 8px 18px; border-radius: 6px;
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,197,66,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,66,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-inner {
+    max-width: 760px; margin: 0 auto;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    color: var(--gold); text-transform: uppercase;
+    border: 1px solid rgba(245,197,66,0.3);
+    padding: 5px 14px; border-radius: 99px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700; color: #fff;
+    line-height: 1.1; letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-sub {
+    font-size: 17px; color: #8fa8c4;
+    max-width: 540px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-btns {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 700;
+    padding: 14px 28px; border-radius: 8px;
+    text-decoration: none; transition: background 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold-dark); }
+  .btn-secondary {
+    background: transparent; color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 500;
+    padding: 14px 28px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none; transition: border-color 0.15s, background 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  /* COUNTER STRIP */
+  .counter-strip {
+    background: var(--gold);
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .counter-item { text-align: center; }
+  .counter-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--navy); line-height: 1;
+    display: block;
+  }
+  .counter-label {
+    font-size: 12px; font-weight: 500;
+    color: var(--navy-mid); letter-spacing: 0.03em;
+    display: block; margin-top: 3px;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    color: var(--gold-dark); text-transform: uppercase;
+    display: block; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700; color: var(--navy);
+    letter-spacing: -0.02em; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--muted);
+    max-width: 580px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  /* PROBLEM */
+  .problem { background: #f1f5fb; }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .problem-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .problem-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: #fef3cd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .problem-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .feature-card:hover { border-color: var(--gold); }
+  .feature-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--muted); display: block; margin-bottom: 12px;
+  }
+  .feature-icon-wrap {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: #EFF6FF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 14px;
+  }
+  .feature-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* SECTORS */
+  .sectors-bg { background: var(--navy); }
+  .sectors-bg .section-title { color: #fff; }
+  .sectors-bg .section-sub { color: #8fa8c4; }
+  .sectors-bg .section-eyebrow { color: var(--gold); }
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .sector-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 1.1rem 1rem;
+    text-align: center; transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .sector-card:hover {
+    background: rgba(245,197,66,0.1);
+    border-color: rgba(245,197,66,0.4);
+  }
+  .sector-emoji { font-size: 26px; display: block; margin-bottom: 8px; }
+  .sector-name { font-size: 13px; font-weight: 500; color: #cbd5e1; }
+
+  /* MODULES */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .module-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+  }
+  .module-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); flex-shrink: 0;
+  }
+  .module-name { font-size: 14px; font-weight: 500; color: var(--text); }
+
+  /* GUARANTEES */
+  .guarantees { background: #f1f5fb; }
+  .guarantees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .guarantee-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    text-align: center;
+  }
+  .guarantee-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+  .guarantee-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .guarantee-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* NO PAGO BADGE */
+  .no-pago-banner {
+    background: var(--navy);
+    border-radius: 14px; padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    flex-wrap: wrap; margin-top: 2rem;
+  }
+  .no-pago-shield {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .no-pago-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 700; color: #fff;
+    margin-bottom: 3px;
+  }
+  .no-pago-sub { font-size: 14px; color: #8fa8c4; }
+
+  /* CTA FINAL */
+  .cta-final { background: var(--navy); text-align: center; }
+  .cta-final .section-title { color: #fff; }
+  .cta-final .section-sub { color: #8fa8c4; margin: 0 auto 2rem; }
+  .cta-contact-grid {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 1.25rem 1.75rem;
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; transition: background 0.2s, border-color 0.2s;
+    min-width: 200px;
+  }
+  .contact-card:hover {
+    background: rgba(245,197,66,0.1);
+    border-color: rgba(245,197,66,0.4);
+  }
+  .contact-icon { font-size: 28px; }
+  .contact-label { font-size: 11px; color: #8fa8c4; display: block; }
+  .contact-action { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #fff; display: block; }
+
+  /* FOOTER */
+  footer {
+    background: #070f1c;
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  .footer-text { font-size: 13px; color: #4a5a6e; }
+  .footer-text span { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 90px 1.25rem 3rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .counter-strip { gap: 1.5rem; padding: 1.25rem; }
+    .no-pago-banner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">dev<span>.</span>cuba</span>
+  <a href="#contacto" class="nav-cta">Ver demo gratis</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow fade-up">Desarrollo Freelance · Cuba</span>
+    <h1 class="hero-title fade-up delay-1">
+      Tu negocio merece<br>una <span class="accent">presencia digital</span><br>que trabaje por ti
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Creo páginas web y sistemas de gestión personalizados para hostales, cafeterías, restaurantes, MiPymes y negocios de servicios en Cuba. Online y offline. Sin pago por adelantado.
+    </p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="#contacto" class="btn-primary">📱 Escríbeme ahora</a>
+      <a href="#servicios" class="btn-secondary">Ver qué hago →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER STRIP -->
+<div class="counter-strip">
+  <div class="counter-item">
+    <span class="counter-num" id="c1">0</span>
+    <span class="counter-label">negocios sin web en Cuba</span>
+  </div>
+  <div class="counter-item">
+    <span class="counter-num" id="c2">0</span>
+    <span class="counter-label">módulos incluidos en cada sistema</span>
+  </div>
+  <div class="counter-item">
+    <span class="counter-num" id="c3">0</span>
+    <span class="counter-label">sectores que atiendo</span>
+  </div>
+  <div class="counter-item">
+    <span class="counter-num">✓</span>
+    <span class="counter-label">sin pago por adelantado</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="problem">
+  <div class="container">
+    <span class="section-eyebrow">el problema</span>
+    <h2 class="section-title">¿Todavía llevas el control<br>en libretas y WhatsApp?</h2>
+    <p class="section-sub">La mayoría de los negocios cubanos pierden clientes, tiempo y dinero por falta de organización digital. Esto es lo que más les cuesta:</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">📋</div>
+        <p class="problem-text">Control de clientes, reservas y ventas en libretas o notas sueltas</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📱</div>
+        <p class="problem-text">Reservaciones y pedidos solo por llamadas y mensajes de WhatsApp</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔍</div>
+        <p class="problem-text">Los clientes no te encuentran en internet, especialmente los turistas</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💸</div>
+        <p class="problem-text">Sin reportes claros de ingresos, gastos o deudas de proveedores</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🧩</div>
+        <p class="problem-text">Sin imagen profesional que diferencie tu negocio de la competencia</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">⏰</div>
+        <p class="problem-text">Tiempo perdido en tareas manuales que se pueden automatizar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <span class="section-eyebrow">lo que hago</span>
+    <h2 class="section-title">Dos soluciones que<br>transforman tu negocio</h2>
+    <p class="section-sub">No vendo plantillas. Desarrollo cada proyecto desde cero, adaptado a tu idea, tu moneda y tus procesos reales.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-num">01</span>
+        <div class="feature-icon-wrap">🌐</div>
+        <p class="feature-title">Página web profesional</p>
+        <p class="feature-desc">Sitio web con galería, menú o catálogo digital, reservaciones online y panel de administración propio. Tú lo actualizas desde el móvil, sin llamarme.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num">02</span>
+        <div class="feature-icon-wrap">💻</div>
+        <p class="feature-title">Sistema de gestión</p>
+        <p class="feature-desc">Programa personalizado para controlar clientes, ventas, ingresos, gastos, pagos y reportes. Funciona online y offline, desde cualquier dispositivo.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num">03</span>
+        <div class="feature-icon-wrap">📱</div>
+        <p class="feature-title">Aplicación multiplataforma</p>
+        <p class="feature-desc">Solución que funciona en móvil, tablet y computadora. Ideal para negocios que necesitan movilidad y acceso al sistema desde varios puntos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section style="background:#f1f5fb; padding: 4rem 2rem;">
+  <div class="container">
+    <span class="section-eyebrow">módulos incluidos</span>
+    <h2 class="section-title">Todo lo que tu negocio<br>necesita controlar</h2>
+    <p class="section-sub">Cada sistema incluye los módulos que tu negocio realmente usa. Nada de sobra, nada que falte.</p>
+    <div class="modules-grid">
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Gestión de clientes</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Reservas y ventas</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Control de ingresos</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Gastos e inversiones</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Pagos a proveedores</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Reportes por fecha</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Catálogo de servicios</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Galería de productos</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Reservaciones online</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Panel de administración</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Notificaciones</span></div>
+      <div class="module-item"><div class="module-dot"></div><span class="module-name">Control de deudas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section class="sectors-bg">
+  <div class="container">
+    <span class="section-eyebrow">sectores que atiendo</span>
+    <h2 class="section-title">Hecho para negocios<br>cubanos de todo tipo</h2>
+    <p class="section-sub">Cada solución se adapta al vocabulario, los procesos y las necesidades reales de cada sector.</p>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <span class="sector-emoji">🏠</span>
+        <span class="sector-name">Hostales y casas de renta</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">☕</span>
+        <span class="sector-name">Cafeterías</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">🍽️</span>
+        <span class="sector-name">Restaurantes y paladares</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">🍹</span>
+        <span class="sector-name">Bares</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">🏋️</span>
+        <span class="sector-name">Gimnasios</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">💇</span>
+        <span class="sector-name">Salones de belleza</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">🛍️</span>
+        <span class="sector-name">Tiendas y boutiques</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">🔧</span>
+        <span class="sector-name">Servicios técnicos</span>
+      </div>
+      <div class="sector-card">
+        <span class="sector-emoji">🏢</span>
+        <span class="sector-name">MiPymes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍAS -->
+<section class="guarantees">
+  <div class="container">
+    <span class="section-eyebrow">garantías</span>
+    <h2 class="section-title">Lo que obtienes<br>desde el primer día</h2>
+    <p class="section-sub">No hay letra pequeña. Esto es lo que incluye cada proyecto, sin costo adicional.</p>
+    <div class="guarantees-grid">
+      <div class="guarantee-card">
+        <span class="guarantee-icon">🎨</span>
+        <p class="guarantee-title">Diseño moderno y funcional</p>
+        <p class="guarantee-desc">Interfaz limpia, profesional y adaptada a la imagen de tu negocio.</p>
+      </div>
+      <div class="guarantee-card">
+        <span class="guarantee-icon">☁️</span>
+        <p class="guarantee-title">Desarrollo + hospedaje en la nube</p>
+        <p class="guarantee-desc">Tu sistema vive en internet. Accesible desde cualquier dispositivo, siempre.</p>
+      </div>
+      <div class="guarantee-card">
+        <span class="guarantee-icon">🚀</span>
+        <p class="guarantee-title">Entrega totalmente operativa</p>
+        <p class="guarantee-desc">Cuando recibes el sistema, funciona. No prototipos, no promesas.</p>
+      </div>
+      <div class="guarantee-card">
+        <span class="guarantee-icon">👁️</span>
+        <p class="guarantee-title">Prueba antes de pagar</p>
+        <p class="guarantee-desc">Ves el demo funcionando con tu información antes de comprometerte.</p>
+      </div>
+      <div class="guarantee-card">
+        <span class="guarantee-icon">📞</span>
+        <p class="guarantee-title">Soporte incluido</p>
+        <p class="guarantee-desc">Si algo no funciona o quieres cambiar algo, me escribes y lo resolvemos.</p>
+      </div>
+      <div class="guarantee-card">
+        <span class="guarantee-icon">📲</span>
+        <p class="guarantee-title">Panel que tú mismo manejas</p>
+        <p class="guarantee-desc">Actualizas precios, productos y contenido desde tu móvil, sin depender de mí.</p>
+      </div>
+    </div>
+    <div class="no-pago-banner">
+      <div class="no-pago-shield">🛡️</div>
+      <div>
+        <p class="no-pago-title">Sin pago por adelantado</p>
+        <p class="no-pago-sub">Primero te muestro el demo funcionando con tu información. Pagas solo cuando estás satisfecho con el resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <div class="container">
+    <span class="section-eyebrow" style="color: var(--gold);">contáctame</span>
+    <h2 class="section-title">Tu idea lista para<br>convertirse en realidad</h2>
+    <p class="section-sub">Escríbeme por WhatsApp o Telegram y en menos de 24 horas te hago una demostración personalizada para tu negocio. Gratis, sin compromiso.</p>
+    <div class="cta-contact-grid">
+      <a href="https://wa.me/+5355192039" class="contact-card">
+        <span class="contact-icon">📱</span>
+        <span>
+          <span class="contact-label">Escríbeme por</span>
+          <span class="contact-action">WhatsApp</span>
+        </span>
+      </a>
+      <a href="https://t.me/Nars025" class="contact-card">
+        <span class="contact-icon">✈️</span>
+        <span>
+          <span class="contact-label">Contáctame en</span>
+          <span class="contact-action">Telegram</span>
+        </span>
+      </a>
+      <a href="https://facebook.com/DevCuba" class="contact-card">
+        <span class="contact-icon">👤</span>
+        <span>
+          <span class="contact-label">Encuéntrame en</span>
+          <span class="contact-action">Facebook</span>
+        </span>
+      </a>
+    </div>
+    <p style="font-size:13px; color:#4a5a6e; margin-top: 1rem;">
+      También puedes escribirme directamente al número: <strong style="color:#8fa8c4;">[tu número aquí]</strong>
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-text">Desarrollado con 💛 para los negocios cubanos · <span>dev.cuba</span> · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  function animateCounter(id, target, suffix, duration) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { el.textContent = target + (suffix || ''); clearInterval(timer); }
+      else { el.textContent = Math.floor(start) + (suffix || ''); }
+    }, 16);
+  }
+
+  const countersStarted = { done: false };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersStarted.done) {
+        countersStarted.done = true;
+        animateCounter('c1', 90, '%+', 1200);
+        animateCounter('c2', 12, '', 1000);
+        animateCounter('c3', 9, '', 900);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const strip = document.querySelector('.counter-strip');
+  if (strip) observer.observe(strip);
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
